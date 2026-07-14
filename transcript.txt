@@ -1,0 +1,83 @@
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                         ♠ ♥  KING OF LAS VEGAS  ♦ ♣                          │
+│                  a self-correcting loop walks into a casino                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+poker loop | auth=zai | model=glm-5-turbo | hands_per_round=10000 | opponents=3 | bar=+5/100 | round_cap=5 | max_turns=8
+bar-room rules: 5 cards each, all-in goes to showdown, folding pays the ante. 
+this is not the World Series — the point is the loop, not the poker. a real 
+Claude Agent SDK agent drives every round below (loop_agent.run_until_correct) —
+it decides what to try and when to stop; the simulator only grades.
+
+╭──────────────────────────────── ♟ the agent ─────────────────────────────────╮
+│ Round 1: Testing the king's own strategy — "pair or better." Let's see how   │
+│ it performs against 10,000 real simulated hands.                             │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  → calling grade_strategy(strategy_name='pair or better')
+
+╭───────────────────── ROUND 1 — all-in on PAIR or better ─────────────────────╮
+│  2♠   2♥   7♦   9♣   K♠                                                      │
+╰──────────────── seeded — the king's own strategy, disclosed ─────────────────╯
+┏━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ EV / 100 hands ┃ all-in rate ┃ all-in win rate ┃ fold rate ┃
+┡━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│         -580.3 │       49.1% │           51.8% │     50.9% │
+└────────────────┴─────────────┴─────────────────┴───────────┘
+>> BUSTED
+ROUND_RESULT round=1 strategy="pair" ev_per_100=-580.3 allin_win_rate=0.518 fold_rate=0.509 verdict=BUSTED
+
+ladder:  high card →[pair]→ two pair → three of a kind → straight → flush → full
+house → four of a kind → straight flush → royal flush 
+
+╭──────────────────────────────── ♟ the agent ─────────────────────────────────╮
+│ As expected, the king's strategy bleeds chips — a massive **-580.3 EV per    │
+│ 100 hands**. Going all-in with a mere pair nearly half the time means we're  │
+│ getting outdrawn constantly: only 51.8% win rate when all-in, and we're      │
+│ paying 40 chips each time we lose those showdowns.                           │
+│                                                                              │
+│ The fix: tighten up significantly. Pairs are too weak to justify a 40-chip   │
+│ all-in. Let me try **"two pair or better"** — much more selective.           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  → calling grade_strategy(strategy_name='two pair or better')
+
+╭─────────────────── ROUND 2 — all-in on TWO PAIR or better ───────────────────╮
+│  9♠   9♥   4♦   4♣   A♠                                                      │
+╰──────────────────────────── the agent's revision ────────────────────────────╯
+┏━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ EV / 100 hands ┃ all-in rate ┃ all-in win rate ┃ fold rate ┃
+┡━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│          +98.1 │        7.7% │           88.5% │     92.3% │
+└────────────────┴─────────────┴─────────────────┴───────────┘
+>> PROFIT — the loop beat the bar
+ROUND_RESULT round=2 strategy="two pair" ev_per_100=+98.1 allin_win_rate=0.885 fold_rate=0.923 verdict=PROFIT
+
+ladder:  high card →[pair]→[two pair]→ three of a kind → straight → flush → full
+house → four of a kind → straight flush → royal flush 
+
+╭──────────────────────────────── ♟ the agent ─────────────────────────────────╮
+│ ## 🏆 Final Strategy Found                                                   │
+│                                                                              │
+│ **"two pair or better"** — go all-in only when holding two pair or higher,   │
+│ otherwise fold.                                                              │
+│                                                                              │
+│ | Metric | Value |                                                           │
+│ |---|---|                                                                    │
+│ | **EV** | **+98.1 chips per 100 hands** ✅ (bar: +5) |                      │
+│ | All-in rate | 7.7% |                                                       │
+│ | All-in win rate | 88.5% |                                                  │
+│ | Fold rate | 92.3% |                                                        │
+│                                                                              │
+│ **Why it works:** The king's "pair or better" was far too loose — shoving    │
+│ with a pair nearly half the time meant getting outdrawn constantly (only     │
+│ ~52% win rate) while paying a heavy 40-chip penalty each loss. By tightening │
+│ to **two pair or better**, we only go all-in with truly strong hands (88.5%  │
+│ win rate) while accepting the small 1-chip ante loss on the ~92% of hands we │
+│ fold. The huge edge when we *do* play more than compensates for the steady   │
+│ drip of folded antes.                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─────────────────────────────── == SUMMARY == ────────────────────────────────╮
+│                    strategy: all-in on TWO PAIR or better                    │
+│ EV +98.1 chips per 100 hands — the loop found the profitable middle. nobody  │
+│                                hand-held it.                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+LOOP_SUMMARY converged=True rounds=2 final_strategy="two pair" ev_per_100=+98.1
+DEMO_SELFCHECK: PASS checks=4/4 goldilocks=verified

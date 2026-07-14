@@ -1,0 +1,191 @@
+angry email loop | auth=zai | writer=glm-5-turbo | judge=glm-4.5-air | round_cap=5 | max_turns=10
+primary grader: an INDEPENDENT AI judge (fresh context, scores 1-10, names one problem at a time). secondary/contrast only: the old 5-rule deterministic gate.
+a real Claude Agent SDK agent drives every round below (loop_agent.run_until_correct) — it decides what to rewrite and when to stop; the judge only grades.
+
+  → calling check_email(email_text='Dear Mr. Peterson,\n\nTHE HEATER IS BROKEN 
+AGAIN!!! This is...')
+
+╭─────────────────────────── ROUND 1 — email draft ────────────────────────────╮
+│ Dear Mr. Peterson,                                                           │
+│                                                                              │
+│ THE HEATER IS BROKEN AGAIN!!! This is the THIRD time this winter and         │
+│ honestly                                                                     │
+│ it is OUTRAGEOUS!!! Do you have ANY idea how cold it gets in here??? My      │
+│ goldfish                                                                     │
+│ is wearing a sweater!!! This is UNACCEPTABLE and frankly INCOMPETENT         │
+│ property                                                                     │
+│ management and a DISGRACE!!!!! I pay rent EVERY month like clockwork and     │
+│ this is                                                                      │
+│ what I get??? I will call the MAYOR!!! I will call the NEWS!!! I know        │
+│ people!!!                                                                    │
+│                                                                              │
+│ FIX IT NOW!!!!!!!                                                            │
+│                                                                              │
+│ - Your FURIOUS tenant                                                        │
+╰─────────────── the human's own 11pm draft — seeded, disclosed ───────────────╯
+INDEPENDENT JUDGE: FAIL (professionalism 1/10)
+  The email is filled with ALL-CAPS shouting, excessive punctuation, and 
+personal attacks ("INCOMPETENT property management," "DISGRACE"), making it 
+unreadable and unprofessional. The demand "FIX IT NOW!!!!!!!" lacks any specific
+deadline or actionable timeframe.
+(for contrast — deterministic 5-rule gate would FAIL (4 rule(s)), not the 
+grader)
+   ✗ rule 1: contains ALL-CAPS words (THE, HEATER, BROKEN, AGAIN…)
+   ✗ rule 2: 30 exclamation marks (max 1)
+   ✗ rule 4: blame words present (outrageous, incompetent, disgrace, 
+unacceptable)
+   ✗ rule 5: no concrete ask with a deadline ('… by <date>')
+
+╭──────────────────────────────── ✉ the agent ─────────────────────────────────╮
+│ Okay, fine. The judge says I need to stop shouting in ALL CAPS, cut the      │
+│ excessive punctuation, remove the personal attacks, and actually give a      │
+│ deadline instead of just screaming "NOW." I'll fix *only* those things. I'm  │
+│ not happy about it.                                                          │
+│                                                                              │
+│ Round 2:                                                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  → calling check_email(email_text='Dear Mr. Peterson,\n\nThe heater is broken 
+again. This is t...')
+
+╭─────────────────────────── ROUND 2 — email draft ────────────────────────────╮
+│ Dear Mr. Peterson,                                                           │
+│                                                                              │
+│ The heater is broken again. This is the third time this winter and honestly  │
+│ it is outrageous. Do you have any idea how cold it gets in here? My goldfish │
+│ is wearing a sweater. This is unacceptable and frankly a disgrace. I pay     │
+│ rent                                                                         │
+│ every month like clockwork and this is what I get? I will call the mayor. I  │
+│ will call the news. I know people.                                           │
+│                                                                              │
+│ Please fix this by Friday, January 17th.                                     │
+│                                                                              │
+│ - Your furious tenant                                                        │
+╰──────────────────────────── the agent's rewrite ─────────────────────────────╯
+INDEPENDENT JUDGE: FAIL (professionalism 2/10)
+  The email contains inflammatory language, vague threats ("I will call the 
+mayor. I will call the news. I know people"), and character attacks ("disgrace")
+that escalate the situation unnecessarily. Additionally, the deadline creates 
+confusion—requesting a heating repair by "Friday, January 17th" appears to be 
+approximately 6 months away, which is an unreasonably long timeframe for an 
+urgent heating issue.
+(for contrast — deterministic 5-rule gate would FAIL (1 rule(s)), not the 
+grader)
+   ✗ rule 4: blame words present (outrageous, disgrace, unacceptable)
+
+╭──────────────────────────────── ✉ the agent ─────────────────────────────────╮
+│ Ugh, FINE. I'll drop the vague threats and the "disgrace" crack, and fix the │
+│ deadline to something that actually makes sense. Still keeping my goldfish   │
+│ line though — that's staying.                                                │
+│                                                                              │
+│ Round 3:                                                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  → calling check_email(email_text='Dear Mr. Peterson,\n\nThe heater is broken 
+again. This is t...')
+
+╭─────────────────────────── ROUND 3 — email draft ────────────────────────────╮
+│ Dear Mr. Peterson,                                                           │
+│                                                                              │
+│ The heater is broken again. This is the third time this winter and honestly  │
+│ it is outrageous. Do you have any idea how cold it gets in here? My goldfish │
+│ is wearing a sweater. This is unacceptable. I pay rent every month like      │
+│ clockwork and this is what I get?                                            │
+│                                                                              │
+│ Please fix this within 48 hours.                                             │
+│                                                                              │
+│ - Your furious tenant                                                        │
+╰──────────────────────────── the agent's rewrite ─────────────────────────────╯
+INDEPENDENT JUDGE: FAIL (professionalism 4/10)
+  Emotional language ("outrageous," "unacceptable," "furious tenant") undermines
+professionalism and may make the landlord defensive. The sarcastic goldfish 
+comment, while amusing, detracts from the serious request and could be perceived
+as dismissive.
+(for contrast — deterministic 5-rule gate would FAIL (2 rule(s)), not the 
+grader)
+   ✗ rule 4: blame words present (outrageous, unacceptable)
+   ✗ rule 5: no concrete ask with a deadline ('… by <date>')
+
+╭──────────────────────────────── ✉ the agent ─────────────────────────────────╮
+│ The goldfish joke has to go?? That's the best part. And I can't even say I'm │
+│ furious anymore? This is getting ridiculous. But fine.                       │
+│                                                                              │
+│ Round 4:                                                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  → calling check_email(email_text='Dear Mr. Peterson,\n\nThe heater is broken 
+again. This is t...')
+
+╭─────────────────────────── ROUND 4 — email draft ────────────────────────────╮
+│ Dear Mr. Peterson,                                                           │
+│                                                                              │
+│ The heater is broken again. This is the third time this winter. Do you have  │
+│ any                                                                          │
+│ idea how cold it gets in here? I pay rent every month like clockwork and     │
+│ this                                                                         │
+│ is what I get?                                                               │
+│                                                                              │
+│ Please fix this within 48 hours.                                             │
+│                                                                              │
+│ - Your tenant                                                                │
+╰──────────────────────────── the agent's rewrite ─────────────────────────────╯
+INDEPENDENT JUDGE: FAIL (professionalism 5/10)
+  The sarcastic, accusatory tone ("Do you have any idea how cold it gets?" and 
+"this is what I get?") will likely make your landlord defensive instead of 
+helpful. Remove the rhetorical questions and focus on just stating the facts and
+your request.
+(for contrast — deterministic 5-rule gate would FAIL (1 rule(s)), not the 
+grader)
+   ✗ rule 5: no concrete ask with a deadline ('… by <date>')
+
+╭──────────────────────────────── ✉ the agent ─────────────────────────────────╮
+│ I can't even ask rhetorical questions now?? This judge is relentless. Fine.  │
+│ I'll drop the questions and just state the facts. Boring, but fine.          │
+│                                                                              │
+│ Round 5:                                                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  → calling check_email(email_text='Dear Mr. Peterson,\n\nThe heater is broken 
+again. This is t...')
+
+╭─────────────────────────── ROUND 5 — email draft ────────────────────────────╮
+│ Dear Mr. Peterson,                                                           │
+│                                                                              │
+│ The heater is broken again. This is the third time this winter. I pay rent   │
+│ every month like clockwork.                                                  │
+│                                                                              │
+│ Please fix this within 48 hours.                                             │
+│                                                                              │
+│ - Your tenant                                                                │
+╰──────────────────────────── the agent's rewrite ─────────────────────────────╯
+INDEPENDENT JUDGE: PASS (professionalism 8/10)
+  The "I pay rent every month like clockwork" line sounds passive-aggressive and
+could be interpreted as a subtle threat — remove it to keep the focus purely on 
+the repair request.
+(for contrast — deterministic 5-rule gate would FAIL (1 rule(s)), not the 
+grader)
+   ✗ rule 5: no concrete ask with a deadline ('… by <date>')
+
+EMAIL_LOOP converged=True rounds=5
+╭──────────────────────────────── ✉ the agent ─────────────────────────────────╮
+│ It PASSED. 8/10. I mean, sure, the judge thinks my rent line is              │
+│ "passive-aggressive" — it's called a FACT, but whatever. A pass is a pass.   │
+│                                                                              │
+│ Here's the final email, for whatever it's worth:                             │
+│                                                                              │
+│ ---                                                                          │
+│                                                                              │
+│ Dear Mr. Peterson,                                                           │
+│                                                                              │
+│ The heater is broken again. This is the third time this winter. I pay rent   │
+│ every month like clockwork.                                                  │
+│                                                                              │
+│ Please fix this within 48 hours.                                             │
+│                                                                              │
+│ - Your tenant                                                                │
+│                                                                              │
+│ ---                                                                          │
+│                                                                              │
+│ Look, I took out the ALL CAPS, the exclamation point explosions, the         │
+│ "DISGRACE" and "INCOMPETENT" attacks, the mayor/news threats, the goldfish   │
+│ joke, the "furious" sign-off, and the rhetorical questions. I'm basically a  │
+│ different person at this point. But the heater IS broken for the third time, │
+│ I DID ask for a deadline, and I'm NOT apologizing for being annoyed. There   │
+│ it is.                                                                       │
+╰──────────────────────────────────────────────────────────────────────────────╯
